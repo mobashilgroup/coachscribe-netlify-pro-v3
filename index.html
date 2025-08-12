@@ -1,102 +1,82 @@
-<!doctype html><html lang="es"><head>
-<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>The Coach Scribe — PWA</title>
-<link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#111827">
-<link rel="icon" href="./assets/icon-192.png">
-<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));}</script>
-<script src="https://cdn.tailwindcss.com"></script>
-<style>
-body{background:#0b1020;color:#e5e7eb} .card{background:#0f172a;border:1px solid #1f2937;border-radius:18px;padding:16px}
-.btn{border-radius:12px;padding:.6rem .9rem} .btn-p{background:#22c55e;color:#051014} .btn-d{background:#1f2937;color:#e5e7eb}
-input,textarea,select{background:#0b1220;border:1px solid #1f2937;border-radius:12px;padding:.6rem .8rem;color:#e5e7eb;width:100%}
-a.link{color:#38bdf8}
-</style></head><body>
-<div class="max-w-6xl mx-auto p-4">
-  <header class="sticky top-0 z-20 bg-gradient-to-b from-[#0b1020] to-transparent pb-2">
-    <div class="flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <img src="./assets/logo.png" class="w-8 h-8 rounded-lg" alt="logo"/>
-        <h1 class="text-xl font-semibold">The Coach Scribe</h1>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Coach Scribe</title>
+  <meta name="theme-color" content="#0e1117" />
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg"></div>
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo-128.png" alt="" class="logo" />
+      <div>
+        <div class="brand-title">The Coach Scribe</div>
+        <div class="brand-sub">AI‑powered workspace for coaches</div>
       </div>
-      <nav class="flex gap-2 text-sm">
-        <button class="btn btn-d" onclick="show('dashboard')">Dashboard</button>
-        <button class="btn btn-d" onclick="show('session')">Nueva sesión</button>
-        <button class="btn btn-d" onclick="show('settings')">Ajustes</button>
-      </nav>
+    </div>
+    <div class="actions">
+      <select id="lang"></select>
+      <a class="link" data-nav="settings">Settings</a>
     </div>
   </header>
 
-  <section id="dashboard" class="mt-4 card">
-    <h2 class="text-lg font-semibold mb-2">Mission</h2>
-    <p class="text-slate-300">TheCoachScribe APP empowers emotional coaches, streamlining session analysis and fostering deeper connections. It's designed to assist, not replace, allowing you to free up time and focus entirely on your clients' transformative journeys.</p>
-    <div class="grid md:grid-cols-2 gap-4 mt-4">
-      <div class="card">
-        <h3 class="font-semibold mb-2">Clientes</h3>
-        <div id="client-list" class="space-y-2 text-sm"></div>
-      </div>
-      <div class="card">
-        <h3 class="font-semibold mb-2">Añadir cliente</h3>
-        <div class="grid gap-2">
-          <input id="cname" placeholder="Nombre del cliente"/>
-          <input id="cwhats" placeholder="WhatsApp (+598...)"/>
-          <select id="clang">
-            <option>English</option><option>中文</option><option>हिंदी</option><option>Español</option>
-            <option>العربية</option><option>Français</option><option>Português</option><option>Русский</option>
-            <option>Italiano</option><option>עברית</option>
-          </select>
-          <button class="btn btn-p" onclick="addClient()">Crear</button>
-        </div>
-      </div>
-    </div>
-  </section>
+  <main class="wrap">
+    <section id="view-auth" class="card hero view">
+      <h1 class="hero-title">Streamline your coaching with AI</h1>
+      <p class="hero-sub">Record. Transcribe. Summarize. Schedule. All in one place with your Google Drive.</p>
 
-  <section id="session" class="hidden mt-4 grid md:grid-cols-2 gap-4">
-    <div class="card">
-      <h2 class="text-lg font-semibold mb-2">Sesión</h2>
-      <div class="flex gap-2 mb-2">
-        <button class="btn btn-p" onclick="startRec()">🎙️ Grabar</button>
-        <button class="btn btn-d" onclick="stopRec()">⏹️ Detener</button>
-        <label class="btn btn-d cursor-pointer">Subir audio<input type="file" accept="audio/*" class="hidden" onchange="onAudio(this.files[0])"/></label>
-        <a id="dlAudio" class="btn btn-d hidden" download>Descargar audio</a>
+      <div class="login-box">
+        <label class="label">Email</label>
+        <input class="input" placeholder="your@email.com" disabled>
+        <label class="label">Password</label>
+        <input class="input" placeholder="••••••••" disabled>
+        <button class="btn btn-ghost" disabled>Log in</button>
+        <div class="or">or</div>
+        <button id="btnLogin" class="btn btn-primary big">Log in with Google</button>
+        <div class="sub-foot"><span>Don’t have an account?</span> <a class="link">Sign up</a></div>
       </div>
-      <button class="btn btn-d mb-2" onclick="uploadToDrive()">Subir a Drive (demo)</button>
-      <textarea id="transcript" rows="7" placeholder="Transcripción o notas…"></textarea>
-      <div class="flex gap-2 mt-2">
-        <button class="btn btn-d" onclick="analyze()">Analizar (demo)</button>
-        <button class="btn btn-p" onclick="saveSession()">Guardar sesión</button>
+
+      <div class="plans-compact">
+        <div class="plan"><b>Free</b><span>3h/mo</span></div>
+        <div class="plan"><b>Basic</b><span>$19.90</span></div>
+        <div class="plan"><b>Standard</b><span>$29.90</span></div>
+        <div class="plan"><b>Premium</b><span>$69.90</span></div>
       </div>
-    </div>
-    <div class="card">
-      <h3 class="font-semibold mb-2">Resumen AI (demo)</h3>
-      <div id="summary" class="text-sm text-slate-300">Corre “Analizar” para ver el resumen.</div>
-    </div>
-  </section>
+    </section>
 
-  <section id="settings" class="hidden mt-4 card">
-    <h2 class="text-lg font-semibold mb-2">Ajustes</h2>
-    <div class="space-y-2">
-      <p class="text-slate-300">Conectar <b>Google Drive</b> (OAuth) para guardar audios en tu propia carpeta.</p>
-      <button class="btn btn-p" onclick="connectDrive()">Conectar Google Drive (demo)</button>
-      <p id="driveState" class="text-slate-400"></p>
-      <p class="mt-4"><a class="link" href="./legal/privacy.html">Privacidad</a> · <a class="link" href="./legal/terms.html">Términos</a> · <a class="link" href="./legal/consent.html">Consentimiento</a></p>
-    </div>
-  </section>
-</div>
+    <section id="view-onboarding" class="view card hidden">
+      <h2>Choose your plan</h2>
+      <p class="muted">Upgrade anytime. Stored securely in your Google Drive.</p>
+      <div class="plans-grid" id="plansGrid"></div>
+      <label class="agree"><input type="checkbox" id="acceptLegal"> I accept Terms and Privacy Policy</label>
+    </section>
 
-<script>
-const S=(k,v)=>v===undefined?JSON.parse(localStorage.getItem(k)||'null'):localStorage.setItem(k,JSON.stringify(v));
-function show(id){['dashboard','session','settings'].forEach(s=>document.getElementById(s).classList.add('hidden'));document.getElementById(id).classList.remove('hidden');if(id==='dashboard')renderClients();if(id==='settings')renderDrive();}
-function addClient(){const name=document.getElementById('cname').value.trim();if(!name)return alert('Nombre');const list=S('clients')||[];list.push({id:Date.now(),name,whats:document.getElementById('cwhats').value,lang:document.getElementById('clang').value});S('clients',list);document.getElementById('cname').value='';renderClients();}
-function renderClients(){const list=S('clients')||[];const box=document.getElementById('client-list');box.innerHTML=list.length?'':'<p class="text-slate-400">Aún no tienes clientes.</p>';list.forEach(c=>{const div=document.createElement('div');div.className='p-3 rounded-xl bg-[#0b1220] border border-slate-700 flex items-center justify-between';div.innerHTML=`<div><div class='font-medium'>${c.name}</div><div class='text-slate-400 text-xs'>${c.whats||'sin WhatsApp'} • ${c.lang}</div></div><a class='btn btn-d' href='javascript:void(0)'>Abrir</a>`;box.appendChild(div);});}
-let mediaRecorder,chunks=[],audioURL=null;
-async function startRec(){try{const s=await navigator.mediaDevices.getUserMedia({audio:true});mediaRecorder=new MediaRecorder(s);chunks=[];mediaRecorder.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};mediaRecorder.onstop=()=>{const b=new Blob(chunks,{type:'audio/webm'});audioURL=URL.createObjectURL(b);const a=document.getElementById('dlAudio');a.href=audioURL;a.classList.remove('hidden');};mediaRecorder.start();alert('Grabando…');}catch(e){alert('Permiso de micrófono o HTTPS requerido.');}}
-function stopRec(){try{mediaRecorder&&mediaRecorder.stop();}catch(e){}}
-function onAudio(f){if(!f)return;audioURL=URL.createObjectURL(f);const a=document.getElementById('dlAudio');a.href=audioURL;a.classList.remove('hidden');}
-function connectDrive(){S('drive',{connected:true,email:'tu-email@ejemplo.com'});renderDrive();alert('Demo: en prod se abrirá la ventana oficial de Google (OAuth).');}
-function renderDrive(){const d=S('drive')||{connected:false};document.getElementById('driveState').innerText=d.connected?('Conectado: '+(d.email||'')):'No conectado';}
-function analyze(){const t=document.getElementById('transcript').value.trim();if(!t)return alert('Pegá transcripción o notas');const res=heuristic(t);document.getElementById('summary').innerHTML=res.html;S('lastSummary',res);}
-function saveSession(){const s=S('lastSummary');if(!s)return alert('Analiza primero');alert('Sesión guardada (demo). La exportación .md/.json se habilita con el backend.');}
-function heuristic(text){const sentences=text.split(/(?<=[.!?])\s+/).slice(0,120);const pick=h=>sentences.filter(s=>new RegExp(h,'i').test(s)).slice(0,4);const key=sentences.slice(0,5);const lif={motiv:pick('want|goal|motiv|dream|purpose'),values:pick('value|important|family|health|impact'),cons:pick('block|stuck|fear|budget|time|limit|barrier')};const coach=pick('coach|need|help|clarify|measure|define');const risks=pick('risk|concern|conflict|burnout|deadline');const tasksC=['Elegí una traba y definí una micro-acción (≤15 min).','Bloqueá dos focos de 45 min.','Caminá 20–30 min 3× y registrá energía 1–10.','Enviá 5 líneas de logros 24 h antes.'];const tasksK=['Confirmar objetivo de 2 semanas y checkpoint.','Enviar recap (wins, blockers, next).','Reflejar motivadores en el asunto del recap.','Agendar check-in de 10 min si hay riesgo.'];const html=`<h4 class='font-medium mb-1'>Puntos clave</h4><ul class='list-disc pl-5'>${key.map(x=>`<li>${x}</li>`).join('')} </ul><h4 class='font-medium mb-1 mt-2'>Lifeblood</h4><ul class='list-disc pl-5'><li>Motivadores → ${lif.motiv.join(' | ')||'—'}</li><li>Valores → ${lif.values.join(' | ')||'—'}</li><li>Límites → ${lif.cons.join(' | ')||'—'}</li></ul><h4 class='font-medium mb-1 mt-2'>Tareas cliente</h4><ul class='list-disc pl-5'>${tasksC.map(x=>`<li>${x}</li>`).join('')}</ul><h4 class='font-medium mb-1 mt-2'>Tareas coach</h4><ul class='list-disc pl-5'>${tasksK.map(x=>`<li>${x}</li>`).join('')}</ul><h4 class='font-medium mb-1 mt-2'>Riesgos</h4><ul class='list-disc pl-5'>${risks.map(x=>`<li>${x}</li>`).join('')||'<li>—</li>'}</ul>`;return{html};}
-show('dashboard');
-</script>
-</body></html>
+    <section id="view-dashboard" class="view hidden"></section>
+    <section id="view-session" class="view hidden"></section>
+    <section id="view-settings" class="view hidden"></section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2025 The Coach Scribe</span>
+    <span>Compliant with GDPR and CCPA</span>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const sel = document.getElementById('lang');
+      const labels = {en:'English',es:'Español',fr:'Français',it:'Italiano',pt:'Português',ru:'Русский',zh:'中文',he:'עברית',ar:'العربية'};
+      const codes = Object.keys(labels);
+      codes.forEach(c=>{ const o=document.createElement('option'); o.value=c; o.textContent=labels[c]; sel.appendChild(o); });
+      sel.value = localStorage.getItem('lang') || 'en';
+      sel.onchange = ()=>{ localStorage.setItem('lang', sel.value); location.reload(); };
+    });
+  </script>
+</body>
+</html>
